@@ -49,7 +49,3 @@ button:hover {
   margin-top: 10px;
   font-weight: bold;
 }
-
-.weak { color: red; }
-.medium { color: orange; }
-.strong { color: limegreen; }
