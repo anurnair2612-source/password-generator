@@ -53,7 +53,10 @@ function shuffle(str) {
 
 function copyPassword() {
   navigator.clipboard.writeText(passwordField.value);
-  alert("Copied!");
+ passwordField.select();
+document.execCommand("copy");
+
+document.getElementById("strength").textContent = "Copied!";
 }
 
 function resetFields() {
@@ -63,21 +66,23 @@ function resetFields() {
 }
 
 function checkStrength(password) {
-  let strength = "Weak";
+  let strength = 0;
 
-  if (password.length > 10 && /[A-Z]/.test(password) && /\d/.test(password)) {
-    strength = "Medium";
-  }
+  if (password.length >= 8) strength++;
+  if (/[A-Z]/.test(password)) strength++;
+  if (/[a-z]/.test(password)) strength++;
+  if (/\d/.test(password)) strength++;
+  if (/[^A-Za-z0-9]/.test(password)) strength++;
 
-  if (
-    password.length > 12 &&
-    /[A-Z]/.test(password) &&
-    /[a-z]/.test(password) &&
-    /\d/.test(password) &&
-    /[^A-Za-z0-9]/.test(password)
-  ) {
-    strength = "Strong";
-  }
+  let result = "Weak";
+  if (strength >= 4) result = "Medium";
+  if (strength >= 5) result = "Strong";
 
-  document.getElementById("strength").textContent = "Strength: " + strength;
+  document.getElementById("strength").textContent = "Strength: " + result;
 }
+const strengthText = document.getElementById("strength");
+
+strengthText.className = "";
+if (result === "Weak") strengthText.classList.add("weak");
+if (result === "Medium") strengthText.classList.add("medium");
+if (result === "Strong") strengthText.classList.add("strong");
